@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Feedback System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="{% url 'home' %}" class="logo">📚 FeedbackHub</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'course_list' %}">Courses</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <div style="text-align: center;">
+            <img src="{% static 'images/feedback.jpg' %}" alt="Course Feedback"
+                style="width: 900px; height: 350px; border-radius: 15px; object-fit:fill;">
+        </div>
+        <div style="text-align: center;">
+            <h1>Welcome to Course Feedback System</h1>
+            <p>Share your experience and help others make informed decisions about their courses</p><br>
+            <a href="{% url 'course_list' %}" class="btn">Browse Courses</a>
+        </div><br><br>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-value">{{ courses.count }}</div>
+                <div class="stat-label">Total Courses</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ recent_feedbacks.count }}</div>
+                <div class="stat-label">Recent Feedbacks</div>
+            </div>
+        </div>
+
+        {% if recent_feedbacks %}
+        <h2 class="section-title">📝 Recent Feedbacks</h2>
+        <div class="cards-grid" style="text-align: center;">
+            {% for feedback in recent_feedbacks %}
+            <div class="card feedback-card">
+                <div class="feedback-header"><br>
+                    <span class="student-name">{{ feedback.student_name }}</span>
+                    <span class="rating">
+                        {% for i in "12345" %}
+                        {% if forloop.counter <= feedback.rating %}⭐{% endif %} {% endfor %} </span>
+                </div>
+                <h4 style="color: #667eea; margin-bottom: 0.5rem;">{{ feedback.course.name }}</h4>
+                <p class="course-code">{{ feedback.course.code }}</p>
+                <p class="feedback-comment">{{ feedback.comment|truncatewords:20 }}</p>
+                <p class="feedback-date">Posted on {{ feedback.created_at|date:"M d, Y" }}</p><br>
+                <a href="{% url 'course_detail' feedback.course.id %}" class="btn btn-small">View Course</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

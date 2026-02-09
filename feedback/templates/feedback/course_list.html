@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Courses - Course Feedback System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="{% url 'home' %}" class="logo">📚 FeedbackHub</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'course_list' %}">Courses</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="form-container" style="max-width: 1200px;">
+            <h2>📚 All Available Courses</h2>
+            
+            {% if courses %}
+                <div class="cards-grid" style="text-align: center;">
+                    {% for course in courses %}
+                        <div class="card"><br>
+                            <h3>{{ course.name }}</h3>
+                            <p class="course-code">{{ course.code }}</p>
+                            <p>{{ course.description|truncatewords:15 }}</p>
+                            <p class="instructor">👨‍🏫 {{ course.instructor }}</p>
+                            <div style="margin-top: 1.5rem;">
+                                <a href="{% url 'course_detail' course.id %}" class="btn btn-small">View Details</a>
+                                <a href="{% url 'feedback_create' course.id %}" class="btn btn-small btn-secondary" style="margin-left: 0.5rem;">Add Feedback</a>
+                            </div><br>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p style="text-align: center; color: #666; margin-top: 2rem;">No courses available yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
